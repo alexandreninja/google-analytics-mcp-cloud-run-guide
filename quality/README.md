@@ -1,0 +1,7 @@
+# Auditoria e revisão v1.0.0
+
+- Etapa Zero: [baseline](AUDIT_BASELINE.md), [inventário](REPOSITORY_INVENTORY.md), [lacunas](GAP_ANALYSIS.md), [riscos](RISK_REGISTER.md), [backlog](BACKLOG.md).
+- Revisão: [relatórios e modelos](AGENT_REPORTS.md), [matriz](TRACEABILITY.md), [percursos](EXPERIENCE_REPORT.md), [validação visual](VISUAL_VALIDATION.md), [auditoria independente](INDEPENDENT_AUDIT.md).
+- Candidato: [notas e limites](RELEASE_NOTES.md).
+
+As evidências de laboratório anteriores são históricas. A aprovação do mantenedor antecede merge e release.

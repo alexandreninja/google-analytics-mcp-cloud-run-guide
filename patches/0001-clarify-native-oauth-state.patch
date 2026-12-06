@@ -1,0 +1,22 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -227,7 +227,15 @@
+-  Note: The built-in `--oauth` provider stores dynamic client registrations,
+-  pending authorization state, and refresh tokens in process memory (run as a
+-  single instance or with sticky sessions; restarts require re-authentication).
++  With the built-in `--oauth` provider, `--stateless-http` disables HTTP
++  session state for the MCP transport. The OAuth provider still keeps client
++  registrations, pending authorizations, codes, and tokens in process memory.
++  A one-instance limit reduces routing between instances, and session affinity
++  can help while an instance remains available. A replacement process starts
++  with empty OAuth state, including after scale-to-zero or a revision update.
++  Clients may need to register and authorize again.
++
++  To check continuity in a test environment, authorize a disposable client,
++  replace the server process without changing its OAuth configuration, then
++  check whether the same client can refresh and call an MCP tool.
+ 
+ ### Deploy with Docker & Google Cloud Run 🐳
+ 
+ The repository includes a root [`Dockerfile`](Dockerfile) that runs

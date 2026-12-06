@@ -1,20 +1,18 @@
 # Google Analytics MCP on Google Cloud Run
 
-[Português](README.md) · [Documentation](docs/README.md) · [Upstream proposal #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267)
+[Português](README.md) · [Documentation](docs/en/README.md) · [Validation](docs/en/VALIDATION.md) · [Upstream proposal #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267)
 
-![Architecture](docs/assets/github-header.svg)
+![Google Analytics MCP on Cloud Run, connecting a remote client, server, and Analytics](docs/assets/png/cover.en.png)
 
-An independent engineering guide continuing the [Google Ads MCP Cloud Run Guide](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide).
+An independent guide to deploying the official Google Analytics MCP server in a dedicated lab. The reproducible path pins the official source and uses native in-memory OAuth, remote HTTP, and disabled write tools.
 
-The official server supports remote HTTP, native OAuth and Cloud Run deployment. This guide documents that route and an experimental Firestore-backed OAuth persistence design.
+| I want to… | Start with |
+|---|---|
+| Learn without prior terminal experience | [Concepts and first commands](docs/en/guides/CONCEPTS.md) |
+| Prepare and deploy a lab | [Prerequisites](docs/en/getting-started/PREREQUISITES.md) → [Deployment](docs/en/getting-started/DEPLOY.md) |
+| Understand architecture, OAuth, and Firestore | [Architecture](docs/en/ARCHITECTURE.md) → [Persistence study](docs/en/guides/OAUTH-PERSISTENCE.md) |
+| Diagnose issues or close the lab | [Troubleshooting](docs/en/guides/TROUBLESHOOTING.md) → [Operations](docs/en/guides/OPERATIONS.md) |
+| Work with an AI agent | [Tutor](docs/en/guides/AI-TUTOR.md) · [Structured entry point](llms.txt) |
+| Review the candidate | [Validation](docs/en/VALIDATION.md) · [Audit](quality/README.md) · [Release notes](quality/RELEASE_NOTES.md) |
 
-> [!IMPORTANT]
-> Documentation preview v0.3.0. The full experimental backend is not published here. Issue #267 is a proposal, not an accepted upstream feature. The deployment walkthrough has not yet been independently validated end to end.
-
-[Prerequisites](docs/getting-started/PREREQUISITES.md) · [Deployment](docs/getting-started/DEPLOY.md) · [Architecture](docs/ARCHITECTURE.md) · [OAuth persistence](docs/guides/OAUTH-PERSISTENCE.md) · [Validation](docs/VALIDATION.md) · [Troubleshooting](docs/guides/TROUBLESHOOTING.md)
-
-The December 6, 2026 retrospective reported 85 passing tests and two historical real-Firestore experiments with six checks each. Real instance replacement, refresh after expiration and concurrent production-user isolation remain unverified.
-
-[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [References](docs/REFERENCES.md) · [Changelog](CHANGELOG.md)
-
-Not an official Google product.
+The Firestore adaptation remains experimental and needs separate authorization before source distribution. Issue #267 is a design proposal. See [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), and [References](docs/REFERENCES.md).

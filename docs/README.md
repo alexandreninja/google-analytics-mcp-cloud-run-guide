@@ -1,11 +1,8 @@
-# Documentação / Documentation
+# Documentação
+[English](en/README.md) · [Início](../README.md)
 
-- [Architecture](ARCHITECTURE.md)
-- [Prerequisites](getting-started/PREREQUISITES.md)
-- [Deployment](getting-started/DEPLOY.md)
-- [OAuth persistence](guides/OAUTH-PERSISTENCE.md)
-- [Troubleshooting](guides/TROUBLESHOOTING.md)
-- [Operations](guides/OPERATIONS.md)
-- [AI tutor](guides/AI-TUTOR.md)
-- [Validation](VALIDATION.md)
-- [References](REFERENCES.md)
+- Começar: [conceitos](guides/CONCEPTS.md), [pré-requisitos](getting-started/PREREQUISITES.md), [implantação](getting-started/DEPLOY.md).
+- Entender: [arquitetura](ARCHITECTURE.md), [estudo Firestore](guides/OAUTH-PERSISTENCE.md).
+- Operar: [diagnóstico](guides/TROUBLESHOOTING.md), [operações e limpeza](guides/OPERATIONS.md), [segurança](../SECURITY.md).
+- Guiar agentes: [tutoria](guides/AI-TUTOR.md), [manifesto](../agent/deployment.json).
+- Revisar: [validação](VALIDATION.md), [referências](REFERENCES.md), [auditoria](../quality/README.md).

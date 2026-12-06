@@ -1,28 +1,18 @@
 # Google Analytics MCP no Google Cloud Run
 
-[English](README.en.md) · [Documentação](docs/README.md) · [Proposta upstream #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267)
+[English](README.en.md) · [Documentação](docs/README.md) · [Validação](docs/VALIDATION.md) · [Proposta upstream #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267)
 
-![Arquitetura](docs/assets/github-header.svg)
+![Google Analytics MCP no Cloud Run, com fluxo entre cliente, servidor e Analytics](docs/assets/png/cover.pt.png)
 
-Guia independente de engenharia, em continuidade ao [Google Ads MCP Cloud Run Guide](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide).
+Guia independente para implantar o servidor oficial do Google Analytics MCP em um laboratório dedicado. O caminho reproduzível fixa o código oficial e usa OAuth nativo em memória, HTTP remoto e ferramentas de escrita desabilitadas.
 
-O servidor oficial oferece HTTP remoto, OAuth nativo e implantação no Cloud Run. Este guia documenta esse caminho e a experiência experimental de persistência OAuth com Firestore.
+| Quero… | Comece aqui |
+|---|---|
+| Aprender sem experiência de terminal | [Conceitos e primeiros comandos](docs/guides/CONCEPTS.md) |
+| Preparar e implantar um laboratório | [Pré-requisitos](docs/getting-started/PREREQUISITES.md) → [Implantação](docs/getting-started/DEPLOY.md) |
+| Entender arquitetura, OAuth e Firestore | [Arquitetura](docs/ARCHITECTURE.md) → [Estudo de persistência](docs/guides/OAUTH-PERSISTENCE.md) |
+| Diagnosticar ou encerrar | [Diagnóstico](docs/guides/TROUBLESHOOTING.md) → [Operação](docs/guides/OPERATIONS.md) |
+| Usar um agente de IA | [Tutoria](docs/guides/AI-TUTOR.md) · [Entrada estruturada](llms.txt) |
+| Revisar a versão candidata | [Validação](docs/VALIDATION.md) · [Auditoria](quality/README.md) · [Notas](quality/RELEASE_NOTES.md) |
 
-> [!IMPORTANT]
-> Prévia documental v0.3.0. O backend experimental completo ainda não foi publicado. A issue #267 é uma proposta, não uma funcionalidade aceita pelo Google. O roteiro oficial abaixo ainda não foi homologado integralmente em um ambiente limpo.
-
-| Quero… | Caminho |
-| --- | --- |
-| Entender a arquitetura | [Arquitetura](docs/ARCHITECTURE.md) |
-| Implantar o servidor oficial | [Pré-requisitos](docs/getting-started/PREREQUISITES.md) → [Implantação](docs/getting-started/DEPLOY.md) |
-| Entender a proposta Firestore | [Persistência OAuth](docs/guides/OAUTH-PERSISTENCE.md) |
-| Resolver problemas | [Diagnóstico](docs/guides/TROUBLESHOOTING.md) |
-| Conferir evidências | [Validação](docs/VALIDATION.md) |
-| Aprender com IA | [Prompt de tutoria](docs/guides/AI-TUTOR.md) |
-| Operar e encerrar o laboratório | [Operação e custos](docs/guides/OPERATIONS.md) |
-
-A retrospectiva de 6 de dezembro de 2026 registrou 85 testes aprovados e dois experimentos históricos com Firestore real, com seis verificações cada. A continuidade entre instâncias reais, a renovação após expiração e o isolamento de usuários concorrentes permanecem pendentes.
-
-[Segurança](SECURITY.md) · [Contribuição](CONTRIBUTING.md) · [Referências](docs/REFERENCES.md) · [Histórico](CHANGELOG.md)
-
-Este não é um produto oficial do Google.
+A adaptação Firestore permanece experimental e depende de autorização para distribuir código. A issue #267 é uma proposta em discussão. Veja [Segurança](SECURITY.md), [Contribuição](CONTRIBUTING.md) e [Referências](docs/REFERENCES.md).
