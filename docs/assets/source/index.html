@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Analytics MCP · Visual guide</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div id="viewport"><main class="artboard" id="artboard"></main></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+const id=q.get("asset")||"cover";
+const lang=q.get("lang")==="en"?"en":"pt";
+const pt=lang==="pt";
+const art=document.getElementById("artboard");
+const viewport=document.getElementById("viewport");
+const T=(a,b)=>pt?a:b;
+const E=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const specs={
+cover:{w:1600,h:520,layout:"cover",eyebrow:["GUIA INDEPENDENTE","INDEPENDENT GUIDE"],title:["Google Analytics MCP","Google Analytics MCP"],sub:["Cloud Run · OAuth nativo · armazenamento experimental","Cloud Run · native OAuth · experimental storage"],foot:["Rota oficial documentada · validação E2E pendente","Official route documented · end-to-end validation pending"]},
+architecture:{w:1600,h:900,layout:"standard",eyebrow:["MAPA DO SISTEMA","SYSTEM MAP"],title:["Arquitetura em duas rotas","Architecture, two distinct paths"],sub:["Implantação oficial e consulta autorizada; persistência Firestore fica na faixa experimental.","Official deployment and authorized queries; Firestore persistence stays on the experimental path."],foot:["Build não participa de cada consulta","Build does not run for each query"]},
+oauth:{w:1600,h:900,layout:"standard",eyebrow:["OAUTH NATIVO","NATIVE OAUTH"],title:["Autorização vive no processo","Authorization lives in process memory"],sub:["O servidor oficial já oferece OAuth; o estado dinâmico fica em memória.","The official server already provides OAuth; its dynamic state lives in memory."],foot:["Reinícios podem exigir nova autorização","Restarts may require authorization again"]},
+storage:{w:1600,h:900,layout:"standard",eyebrow:["PERSISTÊNCIA","PERSISTENCE"],title:["Padrão oficial e proposta experimental","Official default and experimental proposal"],sub:["Firestore não faz parte do roteiro oficial deste guia.","Firestore is not part of this guide’s official deployment route."],foot:["Issue #267 é uma proposta upstream","Issue #267 is an upstream proposal"]},
+lifecycle:{w:1600,h:900,layout:"standard",eyebrow:["CICLO DE VIDA","LIFECYCLE"],title:["Da autorização à consulta","From authorization to query"],sub:["OAuth protege o acesso; credenciais ainda podem expirar, ser revogadas ou exigir consentimento.","OAuth gates access; credentials can still expire, be revoked, or require consent."],foot:["Persistência não torna credenciais permanentes","Persistence does not make credentials permanent"]},
+secrets:{w:1600,h:900,layout:"standard",eyebrow:["CREDENCIAIS","CREDENTIALS"],title:["Segredos no caminho de execução","Secrets along the runtime path"],sub:["Client ID, Client Secret e identidade de execução têm papéis separados.","The Client ID, Client Secret, and runtime identity have separate roles."],foot:["Nunca grave valores secretos na documentação","Never place secret values in documentation"]},
+deploy:{w:1600,h:900,layout:"standard",eyebrow:["IMPLANTAÇÃO OFICIAL","OFFICIAL DEPLOYMENT"],title:["Roteiro documentado para Cloud Run","Documented Cloud Run walkthrough"],sub:["Fonte upstream fixada · OAuth nativo · limite de uma instância no roteiro.","Pinned upstream source · native OAuth · one-instance limit in the walkthrough."],foot:["Comandos propostos · E2E em projeto limpo pendente","Proposed commands · clean-project E2E pending"]},
+diagnose:{w:1600,h:900,layout:"standard",eyebrow:["DIAGNÓSTICO","TROUBLESHOOTING"],title:["Sintoma primeiro, verificação depois","Start with the symptom, then check"],sub:["Confira callback, identidade, acesso Analytics e o limite do estado em memória.","Check the callback, runtime identity, Analytics access, and the memory-state limit."],foot:["Use logs redigidos; nunca cole tokens ou segredos","Use redacted logs; never paste tokens or secrets"]},
+upstream:{w:1600,h:900,layout:"standard",eyebrow:["ORIGEM E EVIDÊNCIA","UPSTREAM AND EVIDENCE"],title:["O que é oficial e o que é proposta","What is official and what is proposed"],sub:["O guia independente descreve a rota oficial e registra limites de validação.","The independent guide documents the official route and records validation limits."],foot:["Sem alegação de escala ou continuidade provada","No claim of proven scale or continuity"]},
+"social-github":{w:1280,h:640,layout:"social social-github",eyebrow:["GUIA DE ENGENHARIA","ENGINEERING GUIDE"],title:["Google Analytics MCP no Cloud Run","Google Analytics MCP on Cloud Run"],sub:["OAuth nativo · implantação oficial · persistência experimental","Native OAuth · official deployment · experimental persistence"],foot:["Guia independente · roteiro E2E ainda pendente","Independent guide · end-to-end walkthrough still pending"]},
+"social-linkedin":{w:1280,h:640,layout:"social social-linkedin",eyebrow:["LEITURA TÉCNICA","ENGINEERING BRIEF"],title:["Conheça a implantação oficial.","Explore the official deployment."],sub:["Entenda onde vive o estado OAuth.","Understand where OAuth state lives."],foot:["Cloud Run · Analytics · limites de validação explícitos","Cloud Run · Analytics · clear validation limits"]}
+};
+function node(i,tp,en,bp,be,cls,tagp,tage){
+return '<div class="step"><article class="node '+(cls||"")+'"><span class="num">'+i+'</span><h3>'+E(T(tp,en))+'</h3><p>'+E(T(bp,be))+'</p>'+(tagp?'<span class="tag '+(cls||"")+'">'+E(T(tagp,tage))+'</span>':"")+'</article></div>';
+}
+function flow(items){return '<div class="flow">'+items.map(function(x,i){return (i?'<i class="connector" aria-hidden="true"></i>':"")+node(String(i+1).padStart(2,"0"),x[0],x[1],x[2],x[3],x[4],x[5],x[6]);}).join("")+'</div>';}
+function section(a,b){return '<div class="section-label">'+E(T(a,b))+'</div>';}
+function bullet(tp,en,cls){return '<div class="list-item"><i class="dot"></i><span>'+E(T(tp,en))+'</span></div>';}
+function panel(kickerPt,kickerEn,titlePt,titleEn,bodyPt,bodyEn,cls,bullets){
+return '<article class="panel '+(cls||"")+'"><div class="micro">'+E(T(kickerPt,kickerEn))+'</div><h3>'+E(T(titlePt,titleEn))+'</h3><p>'+E(T(bodyPt,bodyEn))+'</p>'+(bullets?'<div class="list">'+bullets.map(function(x){return bullet(x[0],x[1],cls);}).join("")+'</div>':"")+'</article>';
+}
+function note(a,b,kind){return '<div class="note '+(kind||"")+'">'+E(T(a,b))+'</div>';}
+function stat(a,b,c,d){return '<div class="stateline"><span>'+E(T(a,b))+'</span><span class="strong">'+E(T(c,d))+'</span></div>';}
+function scene(key){
+if(key==="cover"){
+return '<div class="lane official">'+flow([
+["Cliente MCP","MCP client","Acesso OAuth autorizado","Authorized OAuth access",""],
+["Cloud Run","Cloud Run","Servidor oficial · estado em memória","Official server · in-memory state","mint"],
+["Analytics","Analytics","Consulta de leitura autorizada","Authorized read-only query","purple"]
+])+'</div>'+
+'<div class="stateline"><span>'+E(T("Implantação oficial documentada · OAuth nativo","Documented official deployment · native OAuth"))+'</span><span class="tag orange">'+E(T("Firestore experimental","Experimental Firestore"))+'</span></div>';
+}
+if(key==="architecture"){
+return section("01 · CAMINHO DE IMPLANTAÇÃO","01 · DEPLOYMENT PATH")+
+'<div class="lane official">'+flow([
+["Repositório oficial","Official upstream","Commit revisado fixado","Reviewed commit pinned",""],
+["Cloud Build","Cloud Build","Constrói a origem selecionada","Builds the selected source",""],
+["Artifact Registry","Artifact Registry","Armazena a imagem","Stores the image",""],
+["Cloud Run","Cloud Run","Executa o servidor HTTP","Runs the HTTP server","mint"]
+])+'</div>'+section("02 · CAMINHO DE CONSULTA","02 · QUERY PATH")+
+'<div class="lane neutral">'+flow([
+["Cliente MCP","MCP client","Conecta em /mcp","Connects to /mcp",""],
+["Servidor oficial","Official server","OAuth nativo · ferramenta de leitura","Native OAuth · read-only tool","mint"],
+["Google Analytics","Google Analytics","Propriedade autorizada","Authorized property","purple"]
+])+'</div>'+
+'<div class="stateline"><span>'+E(T("Apoio: Secret Manager · identidade de execução · Cloud Logging","Support: Secret Manager · runtime identity · Cloud Logging"))+'</span><span class="tag orange">'+E(T("Firestore: só na proposta","Firestore: proposal only"))+'</span></div>';
+}
+if(key==="oauth"){
+return section("FLUXO DE AUTORIZAÇÃO","AUTHORIZATION FLOW")+
+'<div class="lane official">'+flow([
+["Cliente MCP","MCP client","Inicia autorização","Starts authorization",""],
+["Servidor MCP","MCP server","Encaminha o usuário ao Google","Sends the user to Google",""],
+["Google OAuth","Google OAuth","Login e consentimento","Sign-in and consent","purple"],
+["Retorno ao servidor","Return to server","Conclusão do fluxo OAuth","Completes the OAuth flow","mint"]
+])+'</div>'+
+'<div class="two">'+panel("ESTADO OFICIAL","OFFICIAL STATE","Memória do processo","Process memory","O provedor nativo mantém estado dinâmico no processo do servidor.","The native provider keeps dynamic state in the server process.","blue",[
+["Clientes dinâmicos e autorizações pendentes","Dynamic clients and pending authorizations"],
+["Códigos, access tokens e refresh tokens","Authorization codes, access tokens, and refresh tokens"]
+])+panel("LIMITE OPERACIONAL","OPERATIONAL LIMIT","Reinício pode perder o estado","A restart can lose state","Um limite de uma instância reduz variação de roteamento, mas não garante durabilidade.","A one-instance limit reduces routing variation but does not guarantee durability.","orange",[
+["Substituição do processo pode exigir nova autorização","Process replacement may require authorization again"],
+["Escala a zero também encerra o processo","Scale-to-zero also ends the process"]
+])+'</div>';
+}
+if(key==="storage"){
+return '<div class="two">'+
+'<section class="lane official"><div class="micro">'+E(T("ROTA OFICIAL · DISPONÍVEL","OFFICIAL ROUTE · AVAILABLE"))+'</div><h3>'+E(T("OAuth nativo + memória","Native OAuth + memory"))+'</h3><p>'+E(T("Esse é o caminho documentado para a implantação oficial do servidor.","This is the documented route for deploying the official server."))+'</p><div class="stack"><span>'+E(T("Estado no processo","In-process state"))+'</span><span>'+E(T("Firestore não requerido","Firestore not required"))+'</span><span>'+E(T("Reinícios podem pedir novo login","Restarts may require new authorization"))+'</span><span>'+E(T("Um limite não é durabilidade","A limit is not durability"))+'</span></div></section>'+
+'<section class="lane experimental"><div class="micro">'+E(T("PROPOSTA · EXPERIMENTAL","PROPOSAL · EXPERIMENTAL"))+'</div><h3>'+E(T("Contrato de storage → Firestore","Storage contract → Firestore"))+'</h3><p>'+E(T("Issue #267 propõe separar a interface de storage e oferecer Firestore opcional.","Issue #267 proposes a storage interface with optional Firestore."))+'</p><div class="stack"><span>'+E(T("Não está no deploy oficial","Not in official deployment"))+'</span><span>'+E(T("Implementação completa pendente","Full implementation pending"))+'</span><span>'+E(T("E2E em Cloud Run não comprovado","Cloud Run E2E not established"))+'</span><span>'+E(T("Credenciais continuam expirando/revogáveis","Credentials still expire / can be revoked"))+'</span></div></section></div>'+
+note("A documentação registra testes e experimentos históricos, mas não prova continuidade após troca real de instância Cloud Run.","The guide records historical tests and experiments, but does not establish continuity after actual Cloud Run instance replacement.");
+}
+if(key==="lifecycle"){
+return section("DA INICIAÇÃO À FERRAMENTA","FROM START TO TOOL CALL")+
+'<div class="lane official">'+flow([
+["Iniciar OAuth","Start OAuth","Cliente solicita autorização","Client requests authorization",""],
+["Consentir","Give consent","Usuário escolhe a conta e escopos","User selects account and scopes","purple"],
+["Concluir retorno","Complete callback","Servidor finaliza o fluxo","Server completes the flow",""],
+["Consultar","Query","Cliente chama ferramenta autorizada","Client calls an authorized tool","mint"]
+])+'</div>'+
+'<div class="two">'+panel("ESTADO MANTIDO","STATE HELD","No processo do servidor","In the server process","O provedor nativo mantém os dados de autorização em memória.","The native provider keeps authorization data in memory.","blue",[
+["Clientes e solicitações em andamento","Clients and pending requests"],
+["Códigos e tokens OAuth","OAuth codes and tokens"]
+])+panel("EVENTOS DE CREDENCIAL","CREDENTIAL EVENTS","Ainda sujeitos às regras Google","Still subject to Google policy","Expiração, revogação e política de consentimento continuam válidas.","Expiration, revocation, and consent policy still apply.","orange",[
+["Persistência não estende validade do token","Persistence does not extend token validity"],
+["Transação Firestore não torna OAuth externo atômico","A Firestore transaction cannot make an external OAuth exchange atomic"]
+])+'</div>';
+}
+if(key==="secrets"){
+return section("CONFIGURAÇÃO E ACESSO","CONFIGURATION AND ACCESS")+
+'<div class="two">'+panel("CLIENTE OAUTH WEB","OAUTH WEB CLIENT","Dois valores, dois tratamentos","Two values, two handling paths","O cliente Web fornece as credenciais usadas pelo provedor OAuth nativo.","The Web client supplies credentials used by the native OAuth provider.","blue",[
+["Client ID: variável de configuração do serviço","Client ID: service configuration variable"],
+["Client Secret: valor guardado no Secret Manager","Client Secret: value stored in Secret Manager"]
+])+panel("IDENTIDADE DE EXECUÇÃO","RUNTIME IDENTITY","Acesso concedido ao serviço","Access granted to the service","Uma conta de serviço dedicada recebe permissão para ler o segredo necessário.","A dedicated service account receives permission to read the required secret.","mint",[
+["Permissão Secret Accessor no segredo","Secret Accessor on that secret"],
+["A conta de deploy precisa poder atuar como a identidade","The deployer must be allowed to act as this identity"]
+])+'</div>'+
+'<div class="lane neutral">'+flow([
+["Configurar segredo","Store secret","Criar versão sem imprimir o valor","Create a version without printing its value","orange"],
+["Injetar em Cloud Run","Inject into Cloud Run","Referenciar a versão do Secret Manager","Reference the Secret Manager version",""],
+["Iniciar OAuth","Start OAuth","O provedor nativo usa as credenciais","The native provider uses the credentials","mint"]
+])+'</div>'+
+note("Nunca grave Client Secret, tokens ou logs privados no repositório, em capturas de tela ou em chamados.","Never place Client Secrets, tokens, or private logs in the repository, screenshots, or issues.");
+}
+if(key==="deploy"){
+return section("SEQUÊNCIA DOCUMENTADA","DOCUMENTED SEQUENCE")+
+'<div class="lane official">'+flow([
+["Projeto de laboratório","Lab project","Ativar APIs necessárias","Enable required APIs",""],
+["Origem upstream","Upstream source","Fixar commit 5131882…","Pin commit 5131882…",""],
+["Build","Build","Cloud Build → Artifact Registry","Cloud Build → Artifact Registry",""],
+["Serviço","Service","Cloud Run · identidade dedicada","Cloud Run · dedicated identity","mint"],
+["OAuth + cliente","OAuth + client","Callback e consulta de leitura","Callback and read-only query","purple"]
+])+'</div>'+
+'<div class="three">'+panel("CONFIGURAÇÃO","CONFIGURATION","Rota oficial","Official route","OAuth nativo com armazenamento em memória.","Native OAuth with in-memory state.","blue")+
+panel("LIMITES DO ROTEIRO","WALKTHROUGH LIMITS","Uma instância","One instance","Limite operacional documentado; não garante continuidade de processo.","Documented operating limit; it does not guarantee process continuity.","orange")+
+panel("VALIDAÇÃO","VALIDATION","E2E pendente","E2E pending","Comandos são propostos; projeto limpo ainda não foi homologado de ponta a ponta.","Commands are proposed; no clean-project end-to-end acceptance is recorded.","mint")+'</div>'+
+note("Esta implantação oficial não instala a adaptação Firestore experimental.","This official deployment does not install the experimental Firestore adaptation.");
+}
+if(key==="diagnose"){
+return section("SINTOMA → PRIMEIRA VERIFICAÇÃO","SYMPTOM → FIRST CHECK")+
+'<div class="diag">'+
+'<div class="diagrow"><span class="symptom">'+E(T("Falha na autorização","Authorization fails"))+'</span><span class="check">'+E(T("Confira URI de callback exata, cliente OAuth Web, consentimento e usuário de teste.","Check the exact callback URI, OAuth Web client, consent setup, and test user."))+'</span></div>'+
+'<div class="diagrow"><span class="symptom">'+E(T("Cloud Run não inicia","Cloud Run will not start"))+'</span><span class="check">'+E(T("Veja logs da revisão, porta do contêiner, identidade de execução e acesso ao segredo.","Check revision logs, container port, runtime identity, and secret access."))+'</span></div>'+
+'<div class="diagrow"><span class="symptom">'+E(T("Permissão negada na ferramenta","Tool permission denied"))+'</span><span class="check">'+E(T("Confirme propriedade Analytics, escopos concedidos e APIs habilitadas.","Check Analytics property access, granted scopes, and enabled APIs."))+'</span></div>'+
+'<div class="diagrow"><span class="symptom">'+E(T("Nova autorização após reinício","Reauthorization after restart"))+'</span><span class="check">'+E(T("O estado OAuth nativo fica em memória. Um limite de instância não o torna persistente.","Native OAuth state lives in memory. An instance limit does not make it durable."))+'</span></div>'+
+'</div>'+
+'<div class="stateline"><span>'+E(T("Não cole segredos, tokens ou logs privados em issues","Do not paste secrets, tokens, or private logs into issues"))+'</span><span class="tag orange">'+E(T("Firestore: experimental","Firestore: experimental"))+'</span></div>';
+}
+if(key==="upstream"){
+return section("LINHA DE ORIGEM","SOURCE LINEAGE")+
+'<div class="three">'+panel("SERVIDOR OFICIAL","OFFICIAL SERVER","googleanalytics / google-analytics-mcp","googleanalytics / google-analytics-mcp","Revisão usada no roteiro: 513188263ec7c0d5290fcbb868bc0523a2753c16.","Reviewed revision used by the walkthrough: 513188263ec7c0d5290fcbb868bc0523a2753c16.","blue",[
+["OAuth nativo","Native OAuth"],
+["Estado dinâmico em memória","Dynamic state in memory"]
+])+panel("ISSUE #267","ISSUE #267","Proposta de contribuição","Contribution proposal","Uma interface de storage e backend Firestore opcional foram propostos upstream.","A storage interface and optional Firestore backend were proposed upstream.","orange",[
+["Não é recurso aceito pelo Google","Not an accepted Google feature"],
+["Adaptação completa ainda não publicada aqui","Full adaptation is not published here"]
+])+panel("GUIA INDEPENDENTE","INDEPENDENT GUIDE","Limites publicados","Published limits","O guia registra evidências, incertezas e comandos ainda não validados E2E.","The guide records evidence, uncertainty, and commands not yet validated end to end.","mint",[
+["Sem alegação de alta disponibilidade","No high-availability claim"],
+["Sem alegação de escala testada","No claim of tested scale"]
+])+'</div>'+
+note("Separe a rota oficial, o desenho proposto e os testes efetivamente executados ao descrever o estado do projeto.","Keep the official route, proposed design, and tests actually run distinct when describing project status.");
+}
+if(key==="social-github"){
+return '<div class="content">'+
+'<div class="lane official">'+flow([
+["Cliente MCP","MCP client","Streamable HTTP","Streamable HTTP",""],
+["Google Cloud Run","Google Cloud Run","OAuth nativo","Native OAuth","mint"],
+["Google Analytics","Google Analytics","Dados autorizados","Authorized data","purple"]
+])+'</div>'+
+'<div class="stateline"><span>'+E(T("Rota oficial: OAuth nativo em memória","Official route: native OAuth in memory"))+'</span><span class="tag orange">'+E(T("Firestore experimental · E2E pendente","Experimental Firestore · E2E pending"))+'</span></div>'+
+'</div>';
+}
+if(key==="social-linkedin"){
+return '<div class="feature">'+
+'<div class="feature-card"><strong>'+E(T("Rota oficial","Official route"))+'</strong><span>'+E(T("Servidor Google Analytics MCP no Cloud Run com OAuth nativo.","Google Analytics MCP server on Cloud Run with native OAuth."))+'</span></div>'+
+'<div class="feature-card"><strong>'+E(T("Estado OAuth","OAuth state"))+'</strong><span>'+E(T("O provedor oficial mantém estado dinâmico na memória do processo.","The official provider keeps dynamic state in process memory."))+'</span></div>'+
+'<div class="feature-card"><strong>'+E(T("Proposta experimental","Experimental proposal"))+'</strong><span>'+E(T("Firestore e continuidade entre instâncias ainda não estão homologados E2E.","Firestore and cross-instance continuity are not yet E2E-validated."))+'</span></div>'+
+'</div>'+
+'<div class="flow">'+
+node("01","Origem oficial","Official source","Commit revisado","Reviewed commit","","","")+
+'<i class="connector" aria-hidden="true"></i>'+
+node("02","Cloud Run","Cloud Run","Rota documentada","Documented route","mint","","")+
+'<i class="connector" aria-hidden="true"></i>'+
+node("03","Estado em memória","Memory state","Limite explícito","Clear limit","orange","","")+
+'</div>';
+}
+return '<div class="note">'+E(T("Conceito visual","Visual concept"))+'</div>';
+}
+function layout(){
+const s=specs[id]||specs.cover;
+const scale=Math.min(1,window.innerWidth/s.w);
+viewport.style.width=(s.w*scale)+"px";
+viewport.style.height=(s.h*scale)+"px";
+art.style.width=s.w+"px";
+art.style.height=s.h+"px";
+art.style.transform="scale("+scale+")";
+}
+function render(){
+const s=specs[id]||specs.cover;
+art.className="artboard "+s.layout+" "+id;
+document.documentElement.lang=pt?"pt-BR":"en";
+document.title=T(s.title[0],s.title[1])+" · Google Analytics MCP";
+art.innerHTML='<div class="topline"><span class="brand">GA</span><span class="kicker">'+E(T(s.eyebrow[0],s.eyebrow[1]))+'</span></div>'+
+'<header class="hero"><div class="hero-copy"><h1>'+E(T(s.title[0],s.title[1]))+'</h1><p>'+E(T(s.sub[0],s.sub[1]))+'</p></div>'+(id==="cover"?'<div class="cover-aside"><span class="tag mint">'+E(T("Google Analytics · MCP","Google Analytics · MCP"))+'</span><p>'+E(T("Engenharia independente para implantação e operação com limites claros.","Independent engineering for deployment and operation with clear limits."))+'</p></div>':"")+'</header>'+
+'<section class="content">'+scene(id)+'</section>'+
+'<footer class="foot"><span><strong>'+E(T("GUIA DE ENGENHARIA INDEPENDENTE","INDEPENDENT ENGINEERING GUIDE"))+'</strong> · '+E(T("Google Cloud Run","Google Cloud Run"))+'</span><span>'+E(T(s.foot[0],s.foot[1]))+'</span></footer>';
+layout();
+art.dataset.ready="true";
+}
+render();
+window.addEventListener("resize",layout);
+})();
+</script>
+</body>
+</html>
