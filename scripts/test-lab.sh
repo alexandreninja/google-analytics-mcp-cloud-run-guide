@@ -28,6 +28,11 @@ export PROJECT_ID=example-lab REGION=us-central1 SERVICE=analytics-mcp-lab
 expect_failure bash "$root/scripts/deploy-lab.sh" deploy-private --confirm-project other-lab
 expect_failure bash "$root/scripts/deploy-lab.sh" allow-public --confirm-project "$PROJECT_ID"
 expect_failure bash "$root/scripts/deploy-lab.sh" allow-public --confirm-project "$PROJECT_ID" --confirm-public other-lab
+export SOURCE_DIR="$root" CLIENT_ID=example.apps.googleusercontent.com
+export SECRET_NAME=lab-placeholder SECRET_VERSION=1
+export RUNTIME_SA="same-identity@$PROJECT_ID.iam.gserviceaccount.com"
+export BUILD_SA="$RUNTIME_SA"
+expect_failure bash "$root/scripts/deploy-lab.sh" deploy-private --confirm-project "$PROJECT_ID"
 expect_failure bash "$root/scripts/deploy-lab.sh" unknown --confirm-project "$PROJECT_ID"
 expect_failure bash "$root/scripts/smoke-http.sh" http://not-https.example
 expect_failure bash "$root/scripts/prepare-source.sh" "$root"

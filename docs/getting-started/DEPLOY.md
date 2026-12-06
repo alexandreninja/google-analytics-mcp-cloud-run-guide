@@ -75,7 +75,7 @@ export SECRET_VERSION
 
 ## 4. Construir, implantar privado e registrar callback · PRIVATE / ISSUER
 
-**Objetivo.** Enviar a cópia limpa ao Cloud Build, criar a primeira revisão com ingresso sujeito a IAM e definir o issuer a partir da URL do serviço. Isso pode gerar custos de build, armazenamento e execução. Requer aprovação antes de iniciar.
+**Objetivo.** Enviar ao Cloud Build somente os arquivos rastreados no commit fixado, criar a primeira revisão com ingresso sujeito a IAM e definir o issuer a partir da URL do serviço. Isso pode gerar custos de build, armazenamento e execução. Requer aprovação antes de iniciar.
 
 ~~~bash
 bash scripts/deploy-lab.sh deploy-private --confirm-project "$PROJECT_ID"

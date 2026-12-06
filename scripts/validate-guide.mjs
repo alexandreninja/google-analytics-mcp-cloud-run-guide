@@ -26,7 +26,7 @@ const content = new Map();
 const secret = /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|GOCSPX-[A-Za-z0-9_-]{10,}|ya29\.[A-Za-z0-9._-]{12,}|AIza[A-Za-z0-9_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,})/;
 for (const [name, fullPath] of files) {
   if (name.endsWith('.svg')) errors.push('SVG not allowed: ' + name);
-  if (!/\.(?:md|txt|json|mjs|html|css|sh|patch|ya?ml)$/.test(name)) continue;
+  if (!/\.(?:md|txt|json|mjs|html|css|sh|py|patch|ya?ml)$/.test(name)) continue;
   const text = await readFile(fullPath, 'utf8');
   content.set(name, text);
   if (name !== 'scripts/validate-guide.mjs' && secret.test(text)) errors.push('Sensitive pattern in ' + name);

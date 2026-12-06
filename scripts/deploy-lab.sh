@@ -69,6 +69,10 @@ case "$mode" in
     [[ "$CLIENT_ID" =~ ^[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$ ]]
     [[ "$RUNTIME_SA" == *"@$PROJECT_ID.iam.gserviceaccount.com" ]]
     [[ "$BUILD_SA" == *"@$PROJECT_ID.iam.gserviceaccount.com" ]]
+    if [[ "$RUNTIME_SA" == "$BUILD_SA" ]]; then
+      printf 'Build and runtime must use separate service accounts.\n' >&2
+      exit 2
+    fi
     if [[ "$(git -C "$SOURCE_DIR" rev-parse HEAD)" != "$revision" ||
           -n "$(git --no-optional-locks -C "$SOURCE_DIR" status --porcelain --untracked-files=all)" ]]; then
       printf 'Expected a clean checkout at %s\n' "$revision" >&2
@@ -80,8 +84,11 @@ case "$mode" in
       printf 'Expected a new lab service. Inspect the existing service before proceeding.\n' >&2
       exit 1
     fi
+    clean_source=$(mktemp -d)
+    trap 'rm -rf -- "$clean_source"' EXIT
+    git -C "$SOURCE_DIR" archive "$revision" | tar -x -C "$clean_source"
     gcloud run deploy "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
-      --source="$SOURCE_DIR" --service-account="$RUNTIME_SA" \
+      --source="$clean_source" --service-account="$RUNTIME_SA" \
       --build-service-account="projects/$PROJECT_ID/serviceAccounts/$BUILD_SA" \
       --no-allow-unauthenticated --max-instances=1 --labels=analytics-mcp-guide=lab-v1 \
       --set-env-vars="ANALYTICS_MCP_OAUTH=true,ANALYTICS_MCP_STATELESS_HTTP=true,ANALYTICS_MCP_ALLOW_WRITE=false,GOOGLE_OAUTH_CLIENT_ID=$CLIENT_ID" \

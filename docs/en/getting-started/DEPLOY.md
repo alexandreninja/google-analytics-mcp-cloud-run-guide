@@ -75,7 +75,7 @@ export SECRET_VERSION
 
 ## 4. Build, deploy privately, and register the callback · PRIVATE / ISSUER
 
-**Goal.** Submit the clean checkout to Cloud Build, create a first revision protected by Cloud Run IAM, and set the issuer from its service URL. Build, storage, and execution can incur costs. Obtain approval before starting.
+**Goal.** Submit only the tracked files from the pinned commit to Cloud Build, create a first revision protected by Cloud Run IAM, and set the issuer from its service URL. Build, storage, and execution can incur costs. Obtain approval before starting.
 
 ~~~bash
 bash scripts/deploy-lab.sh deploy-private --confirm-project "$PROJECT_ID"
