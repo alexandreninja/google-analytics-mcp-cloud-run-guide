@@ -4,7 +4,7 @@
 **Preparado em:** 2026-12-06.
 **Baseline do guia:** `a21d857283950e85f6be0053c58f3c402d71cd86`.
 
-Este plano organiza duas avaliações independentes: **A**, o Analytics MCP oficial com armazenamento OAuth em memória; e **B**, um adaptador Firestore experimental. Cada opção usará projeto de laboratório descartável próprio, conta de teste, dados sintéticos e orçamento aprovado. Não reutilizar produção, projetos ou Firestore existentes. A opção B depende de autorização para execução no laboratório. A redistribuição do código derivado exige uma decisão separada; o plano preserva o código institucional em área privada.
+A proposta histórica separava dois ensaios: **A**, Analytics MCP oficial com OAuth em memória, e **B**, adaptação experimental Firestore. O roteiro abaixo serve a leitores que venham a avaliar esses casos em projetos de teste próprios, com conta de teste, dados sintéticos e orçamento autorizado. A opção B requer acesso autorizado ao adaptador. A redistribuição do código derivado é uma decisão separada.
 
 ## Decisão e limites das opções
 
@@ -17,7 +17,7 @@ Não interpretar transporte HTTP stateless como persistência OAuth. Se continui
 
 ## Condições de entrada e controle de mudanças
 
-Antes de qualquer operação protegida, o mantenedor precisa aprovar por escrito o projeto descartável, opção A ou B, região, conta de cobrança, teto mensal/total, identidade de teste, escopo da consulta, duração e ações permitidas. Aprovar acesso público, criar/configurar OAuth, conceder IAM, criar recursos, fazer build/deploy, mudar tráfego e apagar recursos são checkpoints separados conforme `AGENTS.md`.
+Para aplicar o roteiro em outro ambiente, o responsável por esse ambiente deve aprovar por escrito, antes de uma operação protegida, o projeto descartável, opção A ou B, região, conta de cobrança, teto mensal/total, identidade de teste, escopo da consulta, duração e ações permitidas. Aprovar acesso público, criar/configurar OAuth, conceder IAM, criar recursos, fazer build/deploy, mudar tráfego e apagar recursos são checkpoints separados conforme `AGENTS.md`.
 
 1. Confirmar conta ativa, ID/número do projeto e projeto selecionado por canais independentes; comparar com o escopo aprovado e parar se qualquer valor divergir. Não registrar os identificadores privados no relatório compartilhado.
 2. Confirmar que o projeto é novo ou foi inspecionado e não contém serviço/segredo/banco de terceiros. Inventariar o estado inicial, IAM e políticas organizacionais sem modificá-los.

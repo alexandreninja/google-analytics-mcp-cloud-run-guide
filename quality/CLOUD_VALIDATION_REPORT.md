@@ -4,11 +4,11 @@
 **Baseline observado:** `a21d857283950e85f6be0053c58f3c402d71cd86`.
 **Atualizado em:** 2026-12-07.
 
-## Resultado desta rodada
+## Resultado da rodada anterior
 
-O relatório registra evidência histórica do repositório e delimita o próximo plano. A sessão institucional existente foi usada para ler a origem do build histórico, recuperar o patch em diretório privado e reexecutar a suíte em memória. Nenhum projeto de homologação foi aberto ou alterado; não houve habilitação de API, criação de identidade/segredo/banco, build faturável, deploy, mudança de IAM ou exposição pública. Não houve acesso a OAuth, propriedade Analytics, token ou dado privado.
+O relatório registra a proveniência e as verificações feitas na rodada anterior. A sessão institucional existente foi usada para ler a origem do build histórico, recuperar o patch em diretório privado e reexecutar a suíte em memória. Nenhum projeto de homologação foi aberto ou alterado; não houve habilitação de API, criação de identidade/segredo/banco, build faturável, deploy, mudança de IAM ou exposição pública. Não houve acesso a OAuth, propriedade Analytics, token ou dado privado.
 
-Todos os checkpoints Cloud propostos para a próxima rodada estão **`not-run`**. O plano é uma proposta pendente de autorização específica, não um registro de homologação. Ver [Plano de validação isolada](CLOUD_VALIDATION_PLAN.md).
+Os checkpoints Cloud daquela proposta ficaram em **`not-run`**. O roteiro foi preservado como referência para quem tem um ambiente próprio e autorizado. [Plano histórico](CLOUD_VALIDATION_PLAN.md)
 
 ## Histórico reutilizado, com limites
 
@@ -18,11 +18,11 @@ Todos os checkpoints Cloud propostos para a próxima rodada estão **`not-run`**
 - A documentação fixa o caminho oficial em commit público do upstream `513188263ec7c0d5290fcbb868bc0523a2753c16`. A adaptação Firestore aparece como proposta/experimento e não tem instalador no guia público. A proposta foi consultada nesta rodada e estava aberta, sem comentários. [Manifesto de deployment](../agent/deployment.json) e [issue upstream #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267).
 - A auditoria anterior atribuiu **74/100** à candidata e manteve direitos, licença/distribuição do patch experimental, homologação remota e revisão de configuração como pendências. A nota não é aprovação para release ou para um laboratório. [Auditoria independente](INDEPENDENT_AUDIT.md) e [notas do candidato](RELEASE_NOTES.md).
 
-## Evidência nova e separada
+## Evidência de recuperação privada
 
 Passaram 85 testes unitários na árvore reaplicada e 11 arquivos coincidiram por hash com o build histórico. Após o reinício do Cloud Shell, o patch e a árvore privada foram conferidos novamente por hash. Esses resultados não executam os checkpoints remotos abaixo. [Detalhes da recuperação](FIRESTORE_PUBLICATION_READINESS.md)
 
-## Checkpoints para a próxima rodada
+## Checkpoints registrados na proposta cancelada
 
 | Área | Estado neste relatório | Evidência exigida para mudar de estado |
 |---|---|---|
@@ -36,8 +36,8 @@ Passaram 85 testes unitários na árvore reaplicada e 11 arquivos coincidiram po
 | Opção B: Firestore experimental | `not-run` | Primeiro aprovação de direitos/código; depois teste sintético de concorrência, isolamento, reinício, renovação, revogação e falha |
 | Custo, rollback e limpeza | `not-run` | Estimativa por região, medição faturável, inventário e aprovação própria de limpeza |
 
-## Próximo passo pendente
+## Uso do plano como referência
 
-O [plano isolado](CLOUD_VALIDATION_PLAN.md) define gates, IAM, APIs, premissas e fórmulas de custo, critérios de aceite e rollback. Antes de qualquer operação faturável ou mudança Cloud, é necessário aprovar a opção, projeto descartável, região, conta de billing, teto de gasto e checkpoints protegidos. A opção B também depende de uma decisão separada sobre código derivado e direitos. Até essas decisões, não há validação remota a reportar.
+Em ambiente próprio e autorizado, o leitor pode consultar o roteiro de IAM, APIs, custos, critérios de aceite e rollback. A opção B pressupõe acesso autorizado ao código derivado. O aceite editorial do guia usa verificações locais e as evidências históricas acima. [Plano histórico](CLOUD_VALIDATION_PLAN.md) · [Aceite editorial](RELEASE_READINESS.md)
 
-Fontes públicas oficiais sobre os preços, papéis IAM, APIs, OAuth e Data API estão listadas no plano. Os valores publicados são referências consultadas em 2026-12-06; nenhum total foi faturado ou estimado para uma região concreta.
+Fontes públicas oficiais sobre os preços, papéis IAM, APIs, OAuth e Data API estão listadas no plano. Os valores publicados são referências consultadas em 2026-12-06; na rodada documentada, nenhuma cobrança nova ocorreu e nenhum total regional foi fechado.
