@@ -98,4 +98,44 @@ body{background:#050c18;color:#f5f8ff;font-family:Inter,"Segoe UI",Arial,sans-se
 .social-linkedin .connector{flex-basis:25px}
 .social-linkedin .connector:before{left:2px;width:19px}
 .social-linkedin .connector:after{right:2px}
-@media (max-width:600px){body{overflow:hidden}#viewport{margin:0 auto}.artboard{max-width:none}}
+@media (max-width:600px){
+html,body{width:100%;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+body{min-height:100vh}
+#viewport{position:static;width:100%!important;height:auto!important;margin:0;overflow:visible}
+.artboard{position:relative;left:auto;top:auto;width:100%!important;height:auto!important;min-height:100vh;max-width:none;transform:none!important;overflow:visible;overflow-wrap:anywhere;padding:24px 18px 22px}
+.artboard:after{inset:8px;border-radius:15px}
+.topline{gap:10px;min-height:24px;margin-bottom:18px}
+.hero{margin-bottom:18px}
+.hero h1{font-size:clamp(28px,8vw,40px);line-height:1.1;letter-spacing:-.025em}
+.hero p{font-size:16px;line-height:1.45}
+.content{flex:0 0 auto;min-height:auto;gap:14px;justify-content:flex-start}
+.foot{align-items:flex-start;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.02em}
+.section-label{font-size:12px;letter-spacing:.1em}
+.flow{flex-direction:column;gap:8px}
+.step{width:100%}
+.connector{flex:0 0 22px;align-self:center;width:16px;height:22px}
+.connector:before{left:7px;top:0;width:2px;height:17px;background:linear-gradient(180deg,rgba(100,200,255,.48),var(--orange))}
+.connector:after{left:4px;right:auto;top:12px;transform:rotate(135deg)}
+.two,.three{grid-template-columns:minmax(0,1fr);gap:12px}
+.diagrow{grid-template-columns:minmax(0,1fr);align-items:start;gap:6px}
+.stateline{align-items:flex-start;flex-direction:column;gap:10px}
+.stack{grid-template-columns:minmax(0,1fr)}
+.cover,.social{padding:24px 18px 22px}
+.cover .hero{align-items:flex-start;flex-direction:column;gap:14px}
+.cover .hero h1,.social .hero h1{font-size:clamp(28px,8vw,40px)}
+.cover .hero p,.social .hero p{font-size:16px}
+.cover .cover-aside{width:auto;flex:0 1 auto}
+.cover .flow .node,.social .flow .node{padding:14px}
+.cover .node h3,.social .node h3{font-size:17px}
+.cover .node p{font-size:13px}
+.social .content{display:flex;align-items:stretch;gap:14px}
+.social-linkedin .hero{max-width:none}
+.social-linkedin .content{display:flex;align-items:stretch;gap:14px}
+.social-linkedin .node{padding:14px;text-align:left}
+.social-linkedin .node h3{font-size:16px}
+.social-linkedin .node p{font-size:12px}
+.social-linkedin .connector{flex-basis:22px}
+.social-linkedin .connector:before{left:7px;width:2px}
+.social-linkedin .connector:after{left:4px;right:auto}
+.num{font-size:12px}
+}

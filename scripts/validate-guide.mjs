@@ -57,6 +57,10 @@ for (const step of manifest.steps ?? []) {
   if (known.has(step.id) || !step.dependsOn.every(id => known.has(id))) errors.push('Invalid dependency order at ' + step.id);
   known.add(step.id);
   if (!step.pass || !step.stop || !step.approval || !step.command) errors.push('Incomplete checkpoint ' + step.id);
+  if (!Array.isArray(step.evidenceReferences) || !step.evidenceReferences.length ||
+      !step.evidenceReferences.every(reference => files.has(reference))) {
+    errors.push('Missing evidence reference for checkpoint ' + step.id);
+  }
 }
 for (const id of ['read', 'source', 'setup', 'private', 'issuer', 'public', 'smoke', 'client', 'operate']) {
   if (!known.has(id)) errors.push('Missing checkpoint ' + id);

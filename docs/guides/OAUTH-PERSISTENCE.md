@@ -18,3 +18,5 @@ Nomes observados na auditoria do runtime experimental: `ANALYTICS_MCP_STORAGE_TY
 A [Issue #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267) propõe discutir primeiro o contrato com memória padrão e testes. A segunda contribuição, se pertinente aos mantenedores, seria o backend opcional. A evidência histórica cobre operações de registro; a validação distribuída e ponta a ponta permanece pendente.
 
 ![Fluxo de contribuição: evidência, discussão, contratos e adaptador opcional](../assets/png/upstream.pt.png)
+
+A reaplicação da adaptação histórica foi verificada na base original, com 11 arquivos iguais à origem do build. O percurso privado e as condições de distribuição estão no [relatório de reprodução](../../quality/FIRESTORE_PUBLICATION_READINESS.md).

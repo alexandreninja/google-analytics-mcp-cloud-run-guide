@@ -13,7 +13,9 @@ Os arquivos PNG são gerados a partir de [HTML](source/index.html) e CSS, sem SV
 | Implantação · Deployment | [PNG](png/deploy.pt.png) | [PNG](png/deploy.en.png) |
 | Diagnóstico · Diagnostics | [PNG](png/diagnose.pt.png) | [PNG](png/diagnose.en.png) |
 | Contribuição · Contribution flow | [PNG](png/upstream.pt.png) | [PNG](png/upstream.en.png) |
-| Imagem social GitHub · GitHub social image | [PNG](png/social-github.pt.png) | [PNG](png/social-github.en.png) |
-| Imagem social LinkedIn · LinkedIn social image | [PNG](png/social-linkedin.pt.png) | [PNG](png/social-linkedin.en.png) |
+| Imagem social GitHub · GitHub social image | [Arte social GitHub em português](png/social-github.pt.png) | [GitHub social artwork in English](png/social-github.en.png) |
+| Imagem social LinkedIn · LinkedIn social image | [Arte social LinkedIn em português](png/social-linkedin.pt.png) | [LinkedIn social artwork in English](png/social-linkedin.en.png) |
 
 Sugestão de texto alternativo social: “Guia independente do Google Analytics MCP no Cloud Run, com OAuth nativo e estudo experimental de persistência”. English: “Independent Google Analytics MCP guide for Cloud Run, with native OAuth and an experimental persistence study.”
+
+Para leitura em tela estreita, abra o HTML em um navegador local a partir de um clone, ou consulte o texto da seção correspondente na documentação. On a narrow screen, open the local HTML from a clone or read the equivalent text in the matching documentation section.

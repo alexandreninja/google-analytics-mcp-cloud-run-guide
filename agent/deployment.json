@@ -21,7 +21,11 @@
       "command": "none",
       "approval": "none",
       "pass": "User selects a dedicated lab or local-only validation",
-      "stop": "Unknown target, institutional production, or missing authority"
+      "stop": "Unknown target, institutional production, or missing authority",
+      "evidenceReferences": [
+        "docs/getting-started/PREREQUISITES.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
     },
     {
       "id": "source",
@@ -32,7 +36,11 @@
       "command": "bash scripts/prepare-source.sh <new-directory>",
       "approval": "none",
       "pass": "HEAD equals pinned revision",
-      "stop": "Target directory exists or Git fails"
+      "stop": "Target directory exists or Git fails",
+      "evidenceReferences": [
+        "scripts/prepare-source.sh",
+        "docs/VALIDATION.md"
+      ]
     },
     {
       "id": "setup",
@@ -43,7 +51,11 @@
       "command": "Manual console and documented gcloud steps",
       "approval": "human before any Cloud mutation or billable operation",
       "pass": "Dedicated project, fixed secret version, separate build and runtime roles",
-      "stop": "Approval missing, wrong project, or insufficient permission"
+      "stop": "Approval missing, wrong project, or insufficient permission",
+      "evidenceReferences": [
+        "docs/getting-started/PREREQUISITES.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
     },
     {
       "id": "private",
@@ -55,7 +67,11 @@
       "command": "bash scripts/deploy-lab.sh deploy-private --confirm-project PROJECT_ID",
       "approval": "human",
       "pass": "Ready revision and recorded HTTPS URL",
-      "stop": "Build, permission, or readiness error"
+      "stop": "Build, permission, or readiness error",
+      "evidenceReferences": [
+        "scripts/deploy-lab.sh",
+        "quality/CLOUD_VALIDATION_REPORT.md"
+      ]
     },
     {
       "id": "issuer",
@@ -66,7 +82,11 @@
       "command": "bash scripts/deploy-lab.sh set-issuer --confirm-project PROJECT_ID",
       "approval": "human",
       "pass": "Issuer equals service base URL; HTTPS callback is authorized",
-      "stop": "URL mismatch or unknown consent configuration"
+      "stop": "URL mismatch or unknown consent configuration",
+      "evidenceReferences": [
+        "docs/getting-started/DEPLOY.md",
+        "docs/guides/TROUBLESHOOTING.md"
+      ]
     },
     {
       "id": "public",
@@ -77,7 +97,11 @@
       "command": "bash scripts/deploy-lab.sh allow-public --confirm-project PROJECT_ID --confirm-public SERVICE",
       "approval": "human for public exposure",
       "pass": "Exposure complies with lab policy and commands succeed",
-      "stop": "Organization policy denies or callback unconfirmed"
+      "stop": "Organization policy denies or callback unconfirmed",
+      "evidenceReferences": [
+        "scripts/deploy-lab.sh",
+        "quality/SECURITY_REVIEW.md"
+      ]
     },
     {
       "id": "smoke",
@@ -88,7 +112,11 @@
       "command": "bash scripts/smoke-http.sh https://SERVICE_HOST",
       "approval": "none for approved lab URL",
       "pass": "Discovery issuer matches; MCP anonymous returns 401 and Bearer challenge",
-      "stop": "401 without MCP challenge, issuer mismatch, or transport failure"
+      "stop": "401 without MCP challenge, issuer mismatch, or transport failure",
+      "evidenceReferences": [
+        "scripts/smoke-http.sh",
+        "docs/VALIDATION.md"
+      ]
     },
     {
       "id": "client",
@@ -99,7 +127,11 @@
       "command": "Manual client flow",
       "approval": "human for identity and consent",
       "pass": "Tool listing and authorized read-only query succeed; report only metadata",
-      "stop": "Consent, registration, Analytics access or query fails"
+      "stop": "Consent, registration, Analytics access or query fails",
+      "evidenceReferences": [
+        "docs/getting-started/DEPLOY.md",
+        "quality/CLOUD_VALIDATION_REPORT.md"
+      ]
     },
     {
       "id": "operate",
@@ -110,7 +142,11 @@
       "command": "Manual, per operations guide",
       "approval": "human before traffic changes or deletion",
       "pass": "Keep or remove only named lab resources as approved",
-      "stop": "Dependency or resource owner is uncertain"
+      "stop": "Dependency or resource owner is uncertain",
+      "evidenceReferences": [
+        "docs/guides/OPERATIONS.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
     }
   ],
   "output": {
@@ -140,6 +176,7 @@
   "experimental": {
     "installable": false,
     "issue": "https://github.com/googleanalytics/google-analytics-mcp/issues/267",
-    "approval": "Required before any institutional derivative publication"
+    "approval": "Required before any institutional derivative publication",
+    "reproductionEvidence": "quality/FIRESTORE_PUBLICATION_READINESS.md"
   }
 }

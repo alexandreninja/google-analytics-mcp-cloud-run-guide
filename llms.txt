@@ -1,6 +1,6 @@
 # Google Analytics MCP Cloud Run Guide
 
-> Independent bilingual guide for deploying the pinned official Google Analytics MCP in a dedicated lab. Experimental Firestore design is currently documentation only.
+> Independent bilingual guide for deploying the pinned official Google Analytics MCP in a dedicated lab. The historical Firestore experiment was reproduced privately. The public guide describes the design and evidence.
 
 - [Português](README.md)
 - [English](README.en.md)
@@ -9,4 +9,6 @@
 - [Learner and automation tutor](docs/guides/AI-TUTOR.md)
 - [Deployment in English](docs/en/getting-started/DEPLOY.md)
 - [Validation and evidence](docs/VALIDATION.md)
+- [Recovery scenarios](quality/AGENT_RECOVERY_TESTS.md)
+- [Separate experimental reproduction and publication gates](quality/FIRESTORE_PUBLICATION_READINESS.md)
 - [Maintainer proposal](https://github.com/googleanalytics/google-analytics-mcp/issues/267)

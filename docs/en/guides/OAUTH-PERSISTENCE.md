@@ -18,3 +18,5 @@ Names observed in experimental runtime metadata: `ANALYTICS_MCP_STORAGE_TYPE`, `
 [Issue #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267) suggests discussing the contract and memory default first, with tests. A separate contribution could add an optional backend if maintainers are interested. Historical evidence covers storage operations; distributed and end-to-end validation is open.
 
 ![Contribution path: evidence, discussion, contract, and optional adapter](../../assets/png/upstream.en.png)
+
+The historical adaptation was reapplied to its original base. All 11 reviewed files matched the build source. See the [reproduction report](../../../quality/FIRESTORE_PUBLICATION_READINESS.md) for the private recovery and publication gates.

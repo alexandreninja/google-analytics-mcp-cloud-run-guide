@@ -69,22 +69,38 @@ try {
       }
       desktopCount++;
 
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(url.href, { waitUntil: "load" });
-      await page.waitForFunction(() => document.querySelector("#artboard")?.dataset.ready === "true");
-      const mobile = await page.evaluate(() => {
-        const art = document.querySelector("#artboard").getBoundingClientRect();
-        return {
-          docWidth: document.documentElement.scrollWidth,
-          viewportWidth: window.innerWidth,
-          artWidth: art.width,
-          ready: document.querySelector("#artboard").dataset.ready,
-        };
-      });
-      if (mobile.docWidth > mobile.viewportWidth + 1 || mobile.artWidth > mobile.viewportWidth + 1 || mobile.ready !== "true") {
-        throw new Error(slug + "." + lang + ": mobile overflow (" + JSON.stringify(mobile) + ")");
+      for (const mobileWidth of [320, 390]) {
+        await page.setViewportSize({ width: mobileWidth, height: 844 });
+        await page.goto(url.href, { waitUntil: "load" });
+        await page.waitForFunction(() => document.querySelector("#artboard")?.dataset.ready === "true");
+        const mobile = await page.evaluate(() => {
+          const art = document.querySelector("#artboard");
+          const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+          let minTextSize = Infinity;
+          let clippedText = false;
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent.trim() || node.parentElement.closest("[aria-hidden=true]")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const rectangles = [...range.getClientRects()].filter(rect => rect.width && rect.height);
+            if (!rectangles.length) continue;
+            minTextSize = Math.min(minTextSize, parseFloat(getComputedStyle(node.parentElement).fontSize));
+            clippedText ||= rectangles.some(rect => rect.left < -1 || rect.right > window.innerWidth + 1);
+          }
+          return {
+            overflows: document.documentElement.scrollWidth > window.innerWidth + 1,
+            transformed: getComputedStyle(art).transform !== "none",
+            minTextSize,
+            clippedText,
+          };
+        });
+        if (mobile.overflows || mobile.transformed || mobile.clippedText ||
+            !Number.isFinite(mobile.minTextSize) || mobile.minTextSize < 12) {
+          throw new Error(slug + "." + lang + ": mobile layout at " + mobileWidth +
+            "px failed (" + JSON.stringify(mobile) + ")");
+        }
+        mobileCount++;
       }
-      mobileCount++;
     }
   }
   if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));

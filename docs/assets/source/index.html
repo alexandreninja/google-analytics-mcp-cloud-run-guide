@@ -186,6 +186,14 @@ return '<div class="note">'+E(T("Conceito visual","Visual concept"))+'</div>';
 }
 function layout(){
 const s=specs[id]||specs.cover;
+if(window.innerWidth<=600){
+viewport.style.width="100%";
+viewport.style.height="auto";
+art.style.width="100%";
+art.style.height="auto";
+art.style.transform="none";
+return;
+}
 const scale=Math.min(1,window.innerWidth/s.w);
 viewport.style.width=(s.w*scale)+"px";
 viewport.style.height=(s.h*scale)+"px";
