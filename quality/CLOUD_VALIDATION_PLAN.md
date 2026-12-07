@@ -1,6 +1,6 @@
 # Plano de validação isolada para Cloud Run
 
-**Estado:** proposta documental; nenhum passo de nuvem executado.
+**Estado:** plano histórico. A criação dos laboratórios A e B foi cancelada. Os casos permanecem disponíveis como referência de validação em ambiente próprio e autorizado. [Critérios atuais da candidata](RELEASE_READINESS.md)
 **Preparado em:** 2026-12-06.
 **Baseline do guia:** `a21d857283950e85f6be0053c58f3c402d71cd86`.
 

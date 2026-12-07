@@ -16,6 +16,8 @@
 
 The official Dockerfile built on local Linux. The new guide's clean-project deployment, remote client login, and GA4 query remain pending. Discovery and anonymous challenge checks have their own procedure. Those checks do not establish real authorization. The experiment still needs instance/revision continuity, refresh after expiration, user isolation, multiple replicas, Firestore failure, and operational recovery validation.
 
+Local checks and historical evidence support editorial review. The Cloud procedure below is a reference for readers with an authorized environment. [Candidate criteria (Português)](../../quality/RELEASE_READINESS.md)
+
 ## Reproduce locally
 
 ~~~bash

@@ -16,6 +16,8 @@
 
 O Dockerfile oficial foi construído em Linux local. Deploy em projeto novo, login de cliente remoto e consulta GA4 do novo guia permanecem pendentes. Descoberta e resposta anônima têm um roteiro próprio. Essas verificações não substituem autorização real. Para o experimento, continuam pendentes continuidade após troca de instância/revisão, refresh após expiração, isolamento, múltiplas instâncias, falhas de Firestore e recuperação operacional.
 
+A validação local e a evidência histórica sustentam a revisão documental. O roteiro Cloud a seguir é uma referência para o leitor em ambiente autorizado. [Critérios da candidata](../quality/RELEASE_READINESS.md)
+
 ## Reproduzir localmente
 
 ~~~bash

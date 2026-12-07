@@ -1,6 +1,6 @@
 # Notas do candidato v1.0.0
 
-Esta é uma versão candidata na branch `review/v1.0.0`. A versão pública do guia permanece na branch principal até aprovação.
+Estas notas registram a primeira avaliação da candidata em `review/v1.0.0`. Consulte os [critérios editoriais atuais](RELEASE_READINESS.md) para a decisão de publicação do guia.
 
 ## Entregas
 - Trilha de laboratório PT/EN para a fonte oficial fixada, com passos de IAM, OAuth, recuperação e custos.

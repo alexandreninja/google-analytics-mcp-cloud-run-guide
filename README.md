@@ -4,7 +4,9 @@
 
 ![Google Analytics MCP no Cloud Run, com fluxo entre cliente, servidor e Analytics](docs/assets/png/cover.pt.png)
 
-Guia independente para implantar o servidor oficial do Google Analytics MCP em um laboratório dedicado. O caminho reproduzível fixa o código oficial e usa OAuth nativo em memória, HTTP remoto e ferramentas de escrita desabilitadas.
+Este guia independente nasceu de uma implantação existente e da investigação sobre o que acontece com autorizações OAuth quando o Cloud Run substitui um processo. O percurso público usa o servidor oficial fixado, OAuth em memória, HTTP remoto e ferramentas de escrita desabilitadas. A [retrospectiva](docs/ENGINEERING-EXPERIENCE.md) explica como o experimento Firestore surgiu, o que mudou e quais resultados foram observados.
+
+Você pode começar pelos conceitos ou executar a [validação local](docs/VALIDATION.md). Para implantar, siga o roteiro com um projeto dedicado e autorizado por quem administra o ambiente.
 
 | Quero… | Comece aqui |
 |---|---|
@@ -13,6 +15,8 @@ Guia independente para implantar o servidor oficial do Google Analytics MCP em u
 | Entender arquitetura, OAuth e Firestore | [Arquitetura](docs/ARCHITECTURE.md) → [Estudo de persistência](docs/guides/OAUTH-PERSISTENCE.md) |
 | Diagnosticar ou encerrar | [Diagnóstico](docs/guides/TROUBLESHOOTING.md) → [Operação](docs/guides/OPERATIONS.md) |
 | Usar um agente de IA | [Tutoria](docs/guides/AI-TUTOR.md) · [Entrada estruturada](llms.txt) |
-| Revisar a versão candidata | [Validação](docs/VALIDATION.md) · [Auditoria](quality/README.md) · [Notas](quality/RELEASE_NOTES.md) |
+| Reproduzir as verificações sem Cloud | [Validação local](docs/VALIDATION.md) · [Patch documental](patches/README.md) |
+
+Mantenedores podem consultar os [critérios da candidata](quality/RELEASE_READINESS.md) e o [inventário para decisão de redistribuição](quality/LICENSING_DECISION.md).
 
 A adaptação Firestore permanece experimental e depende de autorização para distribuir código. A issue #267 é uma proposta em discussão. Veja [Segurança](SECURITY.md), [Contribuição](CONTRIBUTING.md) e [Referências](docs/REFERENCES.md).

@@ -1,6 +1,6 @@
 # Relatório histórico de validação Cloud
 
-**Rodada atual:** somente leitura e redação documental; validação Cloud não executada.
+**Registro histórico da rodada anterior.** Todos os ensaios Cloud propostos ficaram sem execução. O plano de criar laboratórios A e B foi cancelado para esta candidata. [Critérios editoriais atuais](RELEASE_READINESS.md)
 **Baseline observado:** `a21d857283950e85f6be0053c58f3c402d71cd86`.
 **Atualizado em:** 2026-12-07.
 

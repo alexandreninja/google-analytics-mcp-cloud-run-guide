@@ -20,4 +20,15 @@ A revisão-base do servidor declara Apache-2.0. A obrigação de preservar aviso
 | Autorizar patch integral para reprodução pública | Exige autorização explícita de todos os arquivos e licença. Traz riscos de divulgações acidentais, aparentar endosso oficial e antecipar garantias de segurança ou persistência. |
 | Publicar apenas evidências e design | Mantém a proposta verificável e sem código institucional. A reprodução externa depende de um artefato instalável que os titulares venham a aprovar. |
 
-A aprovação deve indicar arquivos ou recorte, licença, destinatário/canal, responsável e limite de divulgação. O guia mantém a arquitetura oficial descrita e a implementação experimental bem delimitada. [Proveniência e reprodução](FIRESTORE_PUBLICATION_READINESS.md)
+## Dossiê sanitizado para decisão
+
+O inventário acima delimita os 11 caminhos a revisar com o patch integral privado sobre `1076b11af612cb3246c93e8cc513215396df3b5e`. Vincule a decisão aos hashes SHA-256 do patch e de cada arquivo no manifesto privado já recuperado. Arquive com esse manifesto a prova de reaplicação e a comparação com a fonte do build, os avisos upstream e a revisão de segurança. O log unitário e a origem privada do build permanecem restritos.
+
+| Decisão | Proposta e registro necessário |
+|---|---|
+| Materiais originais do guia | Avaliar MIT. O titular deve autorizar a licença para os textos, scripts, HTML/CSS, PNGs e relatórios sob seus direitos. |
+| Derivados do servidor oficial | Preservar Apache-2.0 e os avisos aplicáveis. Identificar alterações e confirmar direitos sobre as contribuições institucionais. |
+| Novos arquivos da adaptação | Confirmar autoria e licença aplicável por contribuição antes de qualquer proposta de distribuição. |
+| Aprovação de divulgação | Registrar aprovar, restringir ou recusar, com os caminhos e hashes exatos, titulares, licença, avisos, propósito, destinatário, canal e responsável. Alterações de arquivo, hash, escopo ou canal exigem nova decisão. |
+
+Estes registros formam a parte compartilhável da revisão. O manifesto e o código continuam no ambiente privado. A decisão sobre o guia, a redistribuição, o CLA e o envio de uma proposta upstream têm escopos próprios. O guia mantém a arquitetura oficial descrita e a implementação experimental bem delimitada. [Proveniência e reprodução](FIRESTORE_PUBLICATION_READINESS.md)
