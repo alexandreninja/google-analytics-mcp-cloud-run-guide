@@ -13,3 +13,5 @@ Baseline público: `a21d857283950e85f6be0053c58f3c402d71cd86`. A meta permanece 
 | Evidências | Contagens 233/232 reproduzidas no Git com o mesmo validador. [Rastreabilidade](UPDATED_TRACEABILITY.md) |
 
 A recuperação Cloud Shell e a leitura de metadados/artefato histórico não alteraram serviços, IAM, OAuth, segredos ou Firestore. A branch de revisão contém somente documentação pública, fontes do guia e material da revisão.
+
+A reauditoria independente atribuiu **75/100**, ante 74/100 na rodada anterior. O auditor preservou os pesos e atribuiu 0/10 a onboarding humano porque nenhuma sessão ocorreu. A candidata segue abaixo da meta de 95/100. [Reauditoria](INDEPENDENT_REAUDIT.md)

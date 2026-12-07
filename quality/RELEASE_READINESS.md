@@ -1,6 +1,6 @@
 # Condições de promoção
 
-A release definitiva permanece pendente. A execução local e privada fecha a proveniência do experimento. A avaliação independente mantém a meta e os pesos originais. [Reauditoria](INDEPENDENT_REAUDIT.md)
+A candidata permanece em revisão. A reauditoria atribuiu **75/100**, abaixo da meta de **95/100**, com os pesos originais. A recuperação privada e a comparação com a origem do build encerraram a verificação de proveniência do experimento. [Reauditoria](INDEPENDENT_REAUDIT.md)
 
 | Bloqueio | Evidência exigida ou decisão |
 |---|---|

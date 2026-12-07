@@ -24,4 +24,4 @@ Esses registros são antecedentes documentais e devem permanecer separados de re
 
 Realize pelo menos uma sessão com uma pessoa iniciante conforme o protocolo. Sessões adicionais podem ampliar os perfis e idiomas cobertos. Registre resultados anonimizados por tarefa, especialmente se cada pessoa encontrar pré-requisitos, distinguir oficial de experimental, identificar o primeiro checkpoint que exige aprovação, proteger credenciais e localizar rollback. Faça a avaliação de legibilidade móvel sem inferir sucesso a partir da ausência de overflow.
 
-**Conclusão:** onboarding humano real permanece pendente. Não foi feita alteração Cloud, commit ou publicação.
+**Conclusão:** onboarding com uma pessoa iniciante permanece pendente.
