@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "mode": "official-memory",
+  "upstream": {
+    "repository": "https://github.com/googleanalytics/google-analytics-mcp.git",
+    "commit": "513188263ec7c0d5290fcbb868bc0523a2753c16"
+  },
+  "inputs": {
+    "project": "Explicit dedicated Google Cloud lab project",
+    "region": "Cloud Run region",
+    "service": "New Cloud Run service ending in -lab",
+    "oauthClientId": "Web client ID; never echo to shared output",
+    "secret": "Existing Secret Manager resource name and numeric version; never fetch value",
+    "source": "Clean checkout prepared at the pinned commit"
+  },
+  "steps": [
+    {
+      "id": "read",
+      "dependsOn": [],
+      "action": "Read scope and verify eligibility",
+      "command": "none",
+      "approval": "none",
+      "pass": "User selects a dedicated lab or local-only validation",
+      "stop": "Unknown target, institutional production, or missing authority",
+      "evidenceReferences": [
+        "docs/getting-started/PREREQUISITES.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
+    },
+    {
+      "id": "source",
+      "dependsOn": [
+        "read"
+      ],
+      "action": "Clone official source into a new directory and check HEAD",
+      "command": "bash scripts/prepare-source.sh <new-directory>",
+      "approval": "none",
+      "pass": "HEAD equals pinned revision",
+      "stop": "Target directory exists or Git fails",
+      "evidenceReferences": [
+        "scripts/prepare-source.sh",
+        "docs/VALIDATION.md"
+      ]
+    },
+    {
+      "id": "setup",
+      "dependsOn": [
+        "read"
+      ],
+      "action": "Approve resources, IAM, OAuth client and test user, grant access to runtime secret",
+      "command": "Manual console and documented gcloud steps",
+      "approval": "human before any Cloud mutation or billable operation",
+      "pass": "Dedicated project, fixed secret version, separate build and runtime roles",
+      "stop": "Approval missing, wrong project, or insufficient permission",
+      "evidenceReferences": [
+        "docs/getting-started/PREREQUISITES.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
+    },
+    {
+      "id": "private",
+      "dependsOn": [
+        "source",
+        "setup"
+      ],
+      "action": "Build and deploy privately",
+      "command": "bash scripts/deploy-lab.sh deploy-private --confirm-project PROJECT_ID",
+      "approval": "human",
+      "pass": "Ready revision and recorded HTTPS URL",
+      "stop": "Build, permission, or readiness error",
+      "evidenceReferences": [
+        "scripts/deploy-lab.sh",
+        "quality/CLOUD_VALIDATION_REPORT.md"
+      ]
+    },
+    {
+      "id": "issuer",
+      "dependsOn": [
+        "private"
+      ],
+      "action": "Set issuer, then register exact callback in Google Auth Platform",
+      "command": "bash scripts/deploy-lab.sh set-issuer --confirm-project PROJECT_ID",
+      "approval": "human",
+      "pass": "Issuer equals service base URL; HTTPS callback is authorized",
+      "stop": "URL mismatch or unknown consent configuration",
+      "evidenceReferences": [
+        "docs/getting-started/DEPLOY.md",
+        "docs/guides/TROUBLESHOOTING.md"
+      ]
+    },
+    {
+      "id": "public",
+      "dependsOn": [
+        "issuer"
+      ],
+      "action": "Grant public Cloud Run invocation for this lab",
+      "command": "bash scripts/deploy-lab.sh allow-public --confirm-project PROJECT_ID --confirm-public SERVICE",
+      "approval": "human for public exposure",
+      "pass": "Exposure complies with lab policy and commands succeed",
+      "stop": "Organization policy denies or callback unconfirmed",
+      "evidenceReferences": [
+        "scripts/deploy-lab.sh",
+        "quality/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "id": "smoke",
+      "dependsOn": [
+        "public"
+      ],
+      "action": "Check discovery and anonymous MCP challenge",
+      "command": "bash scripts/smoke-http.sh https://SERVICE_HOST",
+      "approval": "none for approved lab URL",
+      "pass": "Discovery issuer matches; MCP anonymous returns 401 and Bearer challenge",
+      "stop": "401 without MCP challenge, issuer mismatch, or transport failure",
+      "evidenceReferences": [
+        "scripts/smoke-http.sh",
+        "docs/VALIDATION.md"
+      ]
+    },
+    {
+      "id": "client",
+      "dependsOn": [
+        "smoke"
+      ],
+      "action": "Complete OAuth as designated human and run read-only MCP query",
+      "command": "Manual client flow",
+      "approval": "human for identity and consent",
+      "pass": "Tool listing and authorized read-only query succeed; report only metadata",
+      "stop": "Consent, registration, Analytics access or query fails",
+      "evidenceReferences": [
+        "docs/getting-started/DEPLOY.md",
+        "quality/CLOUD_VALIDATION_REPORT.md"
+      ]
+    },
+    {
+      "id": "operate",
+      "dependsOn": [
+        "client"
+      ],
+      "action": "Review cost, rollback/cleanup if needed",
+      "command": "Manual, per operations guide",
+      "approval": "human before traffic changes or deletion",
+      "pass": "Keep or remove only named lab resources as approved",
+      "stop": "Dependency or resource owner is uncertain",
+      "evidenceReferences": [
+        "docs/guides/OPERATIONS.md",
+        "quality/CLOUD_VALIDATION_PLAN.md"
+      ]
+    }
+  ],
+  "output": {
+    "fields": [
+      "checkpoint",
+      "result",
+      "sourceRevision",
+      "observedAt",
+      "httpStatus",
+      "evidenceLocation",
+      "limitations"
+    ],
+    "allowedResult": [
+      "passed",
+      "failed",
+      "blocked",
+      "not-run"
+    ],
+    "excluded": [
+      "tokens",
+      "client secrets",
+      "emails",
+      "Analytics data",
+      "private URLs or identifiers in shared reports"
+    ]
+  },
+  "experimental": {
+    "installable": false,
+    "issue": "https://github.com/googleanalytics/google-analytics-mcp/issues/267",
+    "approval": "Required before any institutional derivative publication",
+    "reproductionEvidence": "quality/FIRESTORE_PUBLICATION_READINESS.md"
+  }
+}
