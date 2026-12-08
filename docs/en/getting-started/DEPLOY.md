@@ -6,6 +6,8 @@
 
 This path pins the official Analytics MCP. It uses native in-memory OAuth, stateless HTTP, and disabled write tools. Use Cloud Shell in an authorized lab project. Run one block at a time from the guide root. Resolve failures before moving to the next checkpoint. See [validation](../VALIDATION.md) for evidence and remaining limits.
 
+> The pinned commit reproduces the local evidence and predates the OAuth hardening merged in upstream PR #270. Use the pinned snapshot on loopback or in a restricted lab. For an internet-facing service, use an official revision that includes #270, follow its OAuth documentation, and revalidate the configuration and client before opening access. The walkthrough below was checked locally at the pinned commit. [Upstream change](https://github.com/googleanalytics/google-analytics-mcp/pull/270) · [Security policy](../../../SECURITY.md)
+
 ## 1. Prepare the local source · SOURCE
 
 **Goal.** Download the official code into another directory. Requires Git, Bash, and internet access. Open Cloud Shell, clone this guide, and go to its root. The first command prints the plan without contacting Google Cloud. The preparation script clones the public source and checks out the pinned commit.
@@ -89,6 +91,8 @@ Under **Google Auth Platform → Clients**, open the lab OAuth client. Add exact
 ## 5. Enable lab access and validate · PUBLIC / SMOKE / CLIENT
 
 **Goal.** Make the HTTPS endpoint reachable for discovery and sign-in from a remote MCP client. Tool authorization remains in the app. Proceed only with organizational policy and approval for public ingress.
+
+**Before opening access.** Skip this step if the service uses the pinned snapshot. On an official revision that includes #270, check OAuth configuration and client compatibility under restricted access before opening approved ingress.
 
 ~~~bash
 bash scripts/deploy-lab.sh allow-public --confirm-project "$PROJECT_ID" --confirm-public "$SERVICE"

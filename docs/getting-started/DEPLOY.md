@@ -6,6 +6,8 @@
 
 Este caminho fixa o Analytics MCP oficial. Usa OAuth nativo com estado em memória, HTTP stateless e ferramentas de escrita desabilitadas. Execute em Cloud Shell no projeto de laboratório autorizado. Rode um bloco de cada vez a partir da raiz do guia. Se um checkpoint falhar, corrija a etapa antes de prosseguir. Veja os bloqueios e evidências em [Validação](../VALIDATION.md).
 
+> O commit fixado serve à reprodução da evidência local e antecede o endurecimento OAuth incorporado na PR upstream #270. Use o snapshot fixado em loopback ou em laboratório de acesso restrito. Para expor um serviço à internet, use uma revisão oficial que inclua a #270, siga sua documentação de OAuth e revalide a configuração e o cliente antes de abrir o acesso. O roteiro abaixo foi verificado localmente no commit fixado. [Mudança upstream](https://github.com/googleanalytics/google-analytics-mcp/pull/270) · [Política de segurança](../../SECURITY.md)
+
 ## 1. Preparar a fonte local · SOURCE
 
 **Objetivo.** Baixar o código oficial em outro diretório. Requer Git, Bash e internet. Abra o Cloud Shell, clone este guia e navegue à sua raiz. O primeiro comando exibe o plano sem chamar Google Cloud. O preparo clona a origem pública e fixa o commit.
@@ -89,6 +91,8 @@ No Console, em **Google Auth Platform → Clientes**, abra o cliente do laborat�
 ## 5. Liberar a rota de laboratório e validar · PUBLIC / SMOKE / CLIENT
 
 **Objetivo.** Permitir alcance do endpoint HTTPS para descoberta e login de um cliente MCP remoto. A autorização de ferramentas permanece na aplicação. Faça esta abertura somente se a política organizacional permitir e a exposição pública tiver sido aprovada.
+
+**Antes de abrir o acesso.** Pule esta etapa se o serviço usa o snapshot fixado. Em uma revisão oficial com a #270, confirme a configuração OAuth e a compatibilidade do cliente em ambiente restrito antes de executar a abertura aprovada.
 
 ~~~bash
 bash scripts/deploy-lab.sh allow-public --confirm-project "$PROJECT_ID" --confirm-public "$SERVICE"
