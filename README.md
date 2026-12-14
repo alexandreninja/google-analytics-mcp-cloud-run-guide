@@ -20,3 +20,7 @@ Você pode começar pelos conceitos ou executar a [validação local](docs/VALID
 Mantenedores podem consultar os [critérios da candidata](quality/RELEASE_READINESS.md) e o [inventário para decisão de redistribuição](quality/LICENSING_DECISION.md).
 
 A adaptação Firestore permanece experimental e depende de autorização para distribuir código. A issue #267 é uma proposta em discussão. Veja [Segurança](SECURITY.md), [Contribuição](CONTRIBUTING.md) e [Referências](docs/REFERENCES.md).
+
+## Licença
+
+Os materiais originais do guia sob titularidade e autorização de Alexandre Carvalho Ribeiro Costa são disponibilizados sob [MIT](LICENSE), copyright 2026. Os componentes derivados do upstream mantêm [Apache-2.0](LICENSE.Apache-2.0) e os [avisos de terceiros](THIRD_PARTY_NOTICES.md). A adaptação experimental Firestore não é distribuída.

@@ -1,4 +1,6 @@
-# Decisão de licenciamento · pendente
+# Decisão de licenciamento · guia aprovado; adaptação privada
+
+**Registro de 14/12/2026:** Alexandre Carvalho Ribeiro Costa autorizou MIT (copyright 2026) exclusivamente para materiais originais sob seus direitos de publicação, preservando Apache-2.0 e avisos aplicáveis aos derivados. Autorizou a publicação documental e determinou manter o patch experimental privado. Consulte [MIT](../LICENSE), [Apache-2.0](../LICENSE.Apache-2.0) e [avisos](../THIRD_PARTY_NOTICES.md). Os registros históricos abaixo preservam o contexto da decisão; nenhuma autorização de redistribuição da adaptação foi concedida.
 
 **Decisão solicitada aos titulares:** aprovar, restringir ou recusar a redistribuição dos arquivos abaixo e escolher a licença dos materiais originais do guia. O sprint produziu uma cópia restrita para decisão e preservou a branch pública sem o código institucional.
 

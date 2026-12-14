@@ -20,3 +20,7 @@ Start with the concepts or run [local validation](docs/en/VALIDATION.md). Follow
 Maintainers can review the [candidate criteria (Português)](quality/RELEASE_READINESS.md) and the [redistribution inventory (Português)](quality/LICENSING_DECISION.md).
 
 The Firestore adaptation remains experimental and needs separate authorization before source distribution. Issue #267 is a design proposal. See [Security](SECURITY.md), [Contributing (Português)](CONTRIBUTING.md), and [References (Português)](docs/REFERENCES.md).
+
+## License
+
+Original guide materials owned and authorized by Alexandre Carvalho Ribeiro Costa are available under [MIT](LICENSE), copyright 2026. Upstream-derived components retain [Apache-2.0](LICENSE.Apache-2.0) and applicable [third-party notices](THIRD_PARTY_NOTICES.md). The experimental Firestore adaptation is not distributed.
