@@ -1,9 +1,7 @@
-# References
+# Referências · References
 
-- [Analytics MCP upstream](https://github.com/googleanalytics/google-analytics-mcp)
-- [Reviewed revision](https://github.com/googleanalytics/google-analytics-mcp/commit/513188263ec7c0d5290fcbb868bc0523a2753c16)
-- [Design issue #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267)
-- [Google Ads MCP storage reference](https://github.com/googleads/google-ads-mcp/blob/7452a9d49e3d350403f2610cd7125c60f6d05264/ads_mcp/auth_storage.py)
-- [Previous guide](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide)
-- [Cloud Run documentation](https://cloud.google.com/run/docs)
-- [Secret Manager documentation](https://cloud.google.com/secret-manager/docs)
+- [Google Analytics MCP oficial](https://github.com/googleanalytics/google-analytics-mcp), [documentação do Google](https://developers.google.com/analytics/devguides/MCP).
+- [Base institucional 1076b11](https://github.com/googleanalytics/google-analytics-mcp/commit/1076b11af612cb3246c93e8cc513215396df3b5e), [revisão oficial fixada 5131882](https://github.com/googleanalytics/google-analytics-mcp/commit/513188263ec7c0d5290fcbb868bc0523a2753c16), [Issue #267](https://github.com/googleanalytics/google-analytics-mcp/issues/267).
+- [Google Ads MCP storage em 7452a9d](https://github.com/googleads/google-ads-mcp/blob/7452a9d49e3d350403f2610cd7125c60f6d05264/ads_mcp/auth_storage.py), [guia Ads de referência](https://github.com/alexandreninja/google-ads-mcp-cloud-run-guide).
+- [Cloud Run source deployment](https://docs.cloud.google.com/run/docs/deploying-source-code), [IAM de build](https://docs.cloud.google.com/run/docs/configuring/services/build-service-account), [acesso público](https://docs.cloud.google.com/run/docs/authenticating/public), [gerenciamento de segredos](https://docs.cloud.google.com/run/docs/configuring/services/secrets).
+- [Cloud Run runtime contract](https://docs.cloud.google.com/run/docs/container-contract), [OAuth Google](https://developers.google.com/identity/protocols/oauth2), [Firestore TTL](https://docs.cloud.google.com/firestore/native/docs/ttl), [MCP authorization security](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations).

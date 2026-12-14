@@ -1,0 +1,13 @@
+{
+  "name": "google-analytics-mcp-cloud-run-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-guide.mjs",
+    "test:shell": "bash scripts/test-lab.sh",
+    "render": "node scripts/render-assets.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}
